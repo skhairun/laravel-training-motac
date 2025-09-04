@@ -39,5 +39,32 @@
             @endforeach
         </tbody>
     </table>
+    <h2>Audit Logs</h2>
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Inventory ID</th>
+                <th>Action</th>
+                <th>Old Values</th>
+                <th>New Values</th>
+                <th>Changed By</th>
+                <th>Changed At</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach($audits as $inventory)
+                @foreach($inventory->audits as $audit)
+                    <tr>
+                        <td>{{ $inventory->id }}</td>
+                        <td>{{ $audit->event }}</td>
+                        <td>{{ json_encode($audit->old_values) }}</td>
+                        <td>{{ json_encode($audit->new_values) }}</td>
+                        <td>{{ $audit->user_id }}</td>
+                        <td>{{ $audit->created_at }}</td>
+                    </tr>
+                @endforeach
+            @endforeach
+        </tbody>
+    </table>
 </div>
 @endsection

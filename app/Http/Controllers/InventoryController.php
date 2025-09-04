@@ -13,7 +13,8 @@ class InventoryController extends Controller
     public function index()
     {
     $inventories = Inventory::all();
-    return view('inventory.index', compact('inventories'));
+    $audits = Inventory::withTrashed()->with('audits')->get();
+    return view('inventory.index', compact('inventories','audits'));
     }
 
     /**
