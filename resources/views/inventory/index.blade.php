@@ -1,4 +1,10 @@
-@extends('layouts.app')
+@extends('layouts.main')
+
+@section('style')
+<style>
+
+</style>
+@endsection
 
 @section('content')
 <div class="container">
@@ -67,4 +73,10 @@
         </tbody>
     </table>
 </div>
+@endsection
+
+@section('script')
+<script>
+
+</script>
 @endsection
